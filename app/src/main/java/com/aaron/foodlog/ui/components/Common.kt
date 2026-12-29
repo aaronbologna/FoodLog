@@ -320,7 +320,7 @@ fun FoodListRow(item: FoodItem, onClick: () -> Unit) {
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(f.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(f.name, style = MaterialTheme.typography.bodyLarge, color = Neon.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 "${basisLabel(m, f.safeBase, f.servingDesc)} · ${item.perBase.macroLine()}",
                 style = MaterialTheme.typography.bodySmall,

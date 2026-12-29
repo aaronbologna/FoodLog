@@ -344,7 +344,7 @@ private fun ComponentRow(
             Column(Modifier.weight(1f)) {
                 Text(
                     item?.food?.name ?: "(missing food)",
-                    style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodyLarge, color = Neon.Text, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     (if (item != null) basisLabel(m, item.food.safeBase, item.food.servingDesc) + " · " else "") +

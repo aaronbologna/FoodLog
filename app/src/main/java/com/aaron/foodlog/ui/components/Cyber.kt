@@ -20,12 +20,14 @@ import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -76,8 +78,11 @@ fun CyberBackground(modifier: Modifier = Modifier, content: @Composable BoxScope
                     )
                 )
             },
-        content = content,
-    )
+    ) {
+        // Default text/icon colour for everything inside. Without this, Text with no explicit
+        // colour falls back to black, which is invisible on the dark background.
+        CompositionLocalProvider(LocalContentColor provides Neon.Text) { content() }
+    }
 }
 
 /**
